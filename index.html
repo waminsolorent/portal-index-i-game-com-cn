@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 日常查询与延伸阅读</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+            background: linear-gradient(145deg, #fce6d3 0%, #f3d7c0 55%, #ebcbae 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.7;
+            color: #3e2e22;
+        }
+
+        .card {
+            max-width: 820px;
+            width: 100%;
+            background: #fffcf8;
+            border-radius: 36px;
+            padding: 2.8rem 2.8rem 3rem;
+            box-shadow: 0 18px 40px -12px rgba(110, 70, 40, 0.18), 0 4px 16px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s ease;
+        }
+
+        @media (max-width: 540px) {
+            .card {
+                padding: 2rem 1.5rem 2.4rem;
+                border-radius: 28px;
+            }
+        }
+
+        .site-title {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #6b4c35;
+            margin-bottom: 0.1rem;
+            line-height: 1.2;
+        }
+
+        .site-title small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #9b7c66;
+            margin-left: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .subhead {
+            font-size: 1.12rem;
+            color: #7c604c;
+            margin-bottom: 2rem;
+            border-left: 4px solid #dbbca3;
+            padding-left: 1rem;
+            font-weight: 400;
+        }
+
+        .read-time {
+            font-size: 0.85rem;
+            color: #b19a88;
+            margin-top: -1rem;
+            margin-bottom: 1.8rem;
+            display: inline-block;
+            background: #f3e8df;
+            padding: 0.2rem 1rem 0.25rem;
+            border-radius: 40px;
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            font-weight: 500;
+            margin-top: 2.2rem;
+            margin-bottom: 0.6rem;
+            color: #593f2d;
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .quote-note {
+            background: #f6ede5;
+            border-left: 5px solid #c49e82;
+            padding: 1rem 1.3rem;
+            margin: 1.6rem 0 1.8rem;
+            border-radius: 12px 8px 8px 12px;
+            font-style: normal;
+            color: #513d2e;
+        }
+
+        .quote-note::before {
+            content: "📎 提示 · ";
+            font-weight: 500;
+            color: #7e5f48;
+        }
+
+        .link-button {
+            display: inline-block;
+            background: #e7d3c1;
+            color: #4b3627;
+            padding: 0.55rem 1.4rem 0.6rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            border: 1px solid #dcc3af;
+            margin-top: 0.2rem;
+        }
+
+        .link-button:hover {
+            background: #dcc3af;
+            transform: scale(1.02);
+            border-color: #b89478;
+        }
+
+        .inline-highlight {
+            color: #7f5c41;
+            font-weight: 500;
+        }
+
+        .faq-item {
+            margin: 1.2rem 0 1rem;
+            border-bottom: 1px dashed #e0cdbb;
+            padding-bottom: 0.8rem;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+            color: #4f3827;
+        }
+
+        .faq-item p {
+            margin-bottom: 0.1rem;
+            font-size: 0.95rem;
+        }
+
+        .closing-line {
+            margin-top: 2rem;
+            font-size: 1rem;
+            color: #6b523e;
+            border-top: 1px solid #ead9cb;
+            padding-top: 1.5rem;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: #e6d3c2;
+            margin: 1.8rem 0 1.2rem;
+        }
+
+        a {
+            color: #7a5b43;
+            text-decoration: none;
+            border-bottom: 1px solid #d6bba6;
+            transition: border-color 0.15s;
+        }
+
+        a:hover {
+            border-bottom-color: #7a5b43;
+        }
+
+        .link-inside {
+            border-bottom: 1px solid #dcc3af;
+        }
+
+        .link-inside:hover {
+            border-bottom-color: #7a5b43;
+        }
+
+        .small-meta {
+            font-size: 0.9rem;
+            color: #9a7d68;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="site-title">
+            爱游戏
+            <small>· 查询·对照·延伸</small>
+        </div>
+        <div class="subhead">
+            从日常的一则查询开始，在条目与段落之间找到更开阔的叙述。
+        </div>
+        <span class="read-time">约 6 分钟 · 随笔式浏览</span>
+
+        <p>
+            有时只是想确认一个游戏术语的准确出处，或者翻看某条更新的具体内容。在各类游戏资料和社区记录之间，我们逐渐养成了一种习惯：先搜关键词，再逐条对照，最后存下几个常常回访的页面。<span class="inline-highlight"><a href="https://portal-index-i-game.com.cn" class="link-inside">爱游戏</a></span>正是这样一个可以反复进入、安静对照的地方——没有浮动的弹窗，没有紧迫的推送，只有整理好的条目和线索。
+        </p>
+
+        <p>
+            前两周整理《星露谷物语》的作物收益表时，发现自己同时打开了四个标签页：维基、贴吧、红迪和某个个人博客。每个来源的表述都有细微差异，同一株蓝莓的成熟时间差了 0.5 天。后来直接去<a href="https://portal-index-i-game.com.cn" class="link-inside">爱游戏</a>查了原始数据表，才确认了最准确的版本。这类经历多了，慢慢觉得一个好的索引页比搜索引擎的摘要更可靠——它不赶时间，也不急着让你点下一个链接。
+        </p>
+
+        <h2>对照的乐趣，不止于正确</h2>
+        <p>
+            很多游戏的知识点其实处于“半灰色地带”：攻略作者的个人理解、版本更新后未修正的旧数据、不同语言之间的转译偏差。这时需要的不是单一答案，而是一组经过筛选的对照来源。<a href="https://portal-index-i-game.com.cn" class="link-inside">爱游戏</a>的页面结构常常把相关条目并排放置，方便左右参照。比如查看“暴击率计算公式”时，旁边就会附上同类型游戏的公式对比，以及玩家实测的修正系数。这种并置让阅读变成了一种温和的侦探工作。
+        </p>
+
+        <div class="quote-note">
+            有一次为了确认《博德之门3》的豁免检定机制，我在站内从基础规则页跳到了社区注释，又顺着注释找到了开发者的访谈片段。原本只打算花五分钟，结果读满了半小时——但那种层层递进的发现感，比直接得到答案更让人满足。
+        </div>
+
+        <h2>延伸阅读，不刻意也不拥挤</h2>
+        <p>
+            大多数资料站会在每个条目底部塞满“猜你喜欢”和热门标签，反而干扰了原本的阅读节奏。<a href="https://portal-index-i-game.com.cn" class="link-inside">爱游戏</a>的处理方式更克制：每页末尾只放两三条相关推荐，名称简短，没有配图，没有评分。这种设计像是图书馆书架上相邻的几本书，你伸手抽出来翻翻就好。我常常从《塞尔达传说·王国之泪》的呀哈哈分布页，顺着推荐滑进一篇关于开放世界奖励设计的翻译文章，视角完全不同。
+        </p>
+
+        <p>
+            另外值得一提的是站内对“旧版本内容”的保留态度。很多资料站会在版本更新后直接覆盖或删除旧数据，但<a href="https://portal-index-i-game.com.cn" class="link-inside">爱游戏</a>通常会在页面底部保留历史版本折叠区。对老玩家来说，那里面藏着不少回忆——比如某个被删除的技能原本有怎样的效果描述，或者某个地区在重做之前的地形布局。这些信息在当下的攻略里已经找不到了。
+        </p>
+
+        <h2>FAQ · 常见使用场景摘要</h2>
+        <div class="faq-item">
+            <strong>Q：我想查某个道具的多个来源，站内会列出所有方式吗？</strong>
+            <p>通常是的。页面会以表格或分段形式列举获取途径，并标注概率、前置条件、版本限制。如果数据存在争议，也会有简短的注释说明不同来源的差异。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：我习惯在一个页面内完成对比，需要频繁跳转吗？</strong>
+            <p>大部分常用对照数据已经在同一页面内呈现。部分跨游戏或跨系列的对比会通过折叠栏或侧边引用块展示，减少页面切换次数。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：站内有没有用户评论或讨论区？</strong>
+            <p>没有开放式的评论模块。每页底部有一个“读者反馈”链接，可以提交修正或补充信息，但不会公开显示。站方定期整理后更新条目内容。</p>
+        </div>
+
+        <hr>
+
+        <p class="small-meta">
+            以上只是从个人使用体验出发的几点碎片记录。每个玩家都有自己习惯的信息路径，而一个好的索引站应该像安静的书架侧栏——不挡路，但伸手就能碰到需要的书。如果你也在寻找这样一个可以反复回来、细细对照的地方，不妨从<a href="https://portal-index-i-game.com.cn" class="link-inside">爱游戏</a>开始。
+        </p>
+
+        <div class="closing-line">
+            <a href="https://portal-index-i-game.com.cn" class="link-button">爱游戏</a>
+            <span style="margin-left: 1rem; font-size: 0.9rem; color: #9b7c66;">· 日常查询，对照延伸</span>
+        </div>
+
+        <div style="margin-top: 2rem; text-align: right; font-size: 0.8rem; color: #b99b85; border-top: 1px solid #ead9cb; padding-top: 1.2rem;">
+            记录于一次周末的资料整理 · 页面内容仅为个人视角叙述
+        </div>
+    </div>
+</body>
+</html>

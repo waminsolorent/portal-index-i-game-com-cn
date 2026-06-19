@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://waminsolorent.github.io/portal-index-i-game-com-cn/sitemap.xml
