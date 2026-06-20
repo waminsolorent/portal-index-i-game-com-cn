@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>快速识别一个体育资讯平台的用途</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f3f8fb;
+            color: #1a2b34;
+            line-height: 1.65;
+            padding: 1.8rem 1.2rem;
+            min-height: 100vh;
+        }
+        .page-grid {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        /* 网格卡片系统 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+        @media (min-width: 540px) {
+            .card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 1.5rem 1.3rem;
+            box-shadow: 0 4px 12px rgba(0, 70, 80, 0.04);
+            border: 1px solid #ddeef3;
+            transition: all 0.2s;
+        }
+        .card:hover {
+            border-color: #3eb0b0;
+            box-shadow: 0 6px 16px rgba(44, 140, 140, 0.06);
+        }
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1d4a5c;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em;
+        }
+        .card p {
+            font-size: 0.92rem;
+            color: #2a4350;
+            opacity: 0.88;
+        }
+        .tagline {
+            display: inline-block;
+            background: #e0f0f2;
+            color: #126f7a;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.2rem 0.9rem;
+            border-radius: 100px;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.5rem;
+        }
+        /* 主要版式 */
+        .hero {
+            padding: 0.2rem 0;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: #10464f;
+            margin-bottom: 0.25rem;
+        }
+        .hero .sub {
+            font-size: 1rem;
+            color: #306d79;
+            border-left: 3px solid #319e9e;
+            padding-left: 1rem;
+            margin-top: 0.4rem;
+            font-weight: 400;
+        }
+        .essay {
+            background: #ffffff;
+            border-radius: 1.8rem;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(38, 120, 120, 0.04);
+            border: 1px solid #d0e4e9;
+        }
+        .essay p {
+            margin-bottom: 1.2rem;
+            font-size: 0.98rem;
+            color: #1f3640;
+        }
+        .essay p:last-child {
+            margin-bottom: 0;
+        }
+        .pull-quote {
+            background: #e2f2f5;
+            margin: 1.5rem 0;
+            padding: 1.2rem 1.5rem;
+            border-radius: 1.4rem;
+            font-style: normal;
+            border-left: 4px solid #2f9f9f;
+            color: #1b4a55;
+            font-weight: 450;
+            font-size: 0.98rem;
+        }
+        .pull-quote::before {
+            content: "“";
+            font-size: 2rem;
+            color: #2f9f9f;
+            margin-right: 0.3rem;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .link-sentence {
+            background: #f0f7f9;
+            padding: 1rem 1.5rem;
+            border-radius: 3rem;
+            display: inline-block;
+            margin: 0.2rem 0 0.4rem;
+        }
+        .link-sentence a {
+            color: #147a85;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #b1d7dc;
+            transition: border 0.15s;
+        }
+        .link-sentence a:hover {
+            border-bottom-color: #147a85;
+        }
+        .faq-mini {
+            background: #ffffff;
+            border-radius: 1.6rem;
+            padding: 1.4rem 1.5rem;
+            border: 1px solid #d5e7ec;
+        }
+        .faq-mini details {
+            margin-bottom: 0.8rem;
+            border-bottom: 1px dashed #cadedf;
+            padding-bottom: 0.5rem;
+        }
+        .faq-mini details:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .faq-mini summary {
+            font-weight: 550;
+            color: #144f5e;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .faq-mini summary::before {
+            content: "▹";
+            color: #319e9e;
+            font-weight: 700;
+        }
+        .faq-mini details p {
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            color: #2b4d59;
+            padding-left: 1.3rem;
+        }
+        .visit-note {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #3f7480;
+            border-top: 1px solid #cfe1e6;
+            padding-top: 1.2rem;
+            margin-top: 0.4rem;
+        }
+        .footer-note {
+            color: #517e88;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 0.2rem;
+            border-top: 1px solid #cde0e5;
+            padding-top: 0.8rem;
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #d2e4e9, transparent);
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-grid">
+
+    <!-- hero 简洁 -->
+    <div class="hero">
+        <div class="tagline">用途即识别 · 博客式手记</div>
+        <h1>当你想快速判断一个平台<br>是做什么的</h1>
+        <div class="sub">—— 从名字与结构说起</div>
+    </div>
+
+    <!-- 主要文章段落 -->
+    <div class="essay">
+        <p>打开一个陌生的体育资讯站点，用户往往只有几秒钟来决定是否值得停留。判断的核心不在于功能列表，而在于首页传达出的信息层次。名字、导航、文案重心，都会在瞬间给出信号。</p>
+
+        <p>以 <a href="https://portal-maiqiu.com" style="color:#147a85;font-weight:500;text-decoration:none;border-bottom:1px solid #b1d7dc;">买球站</a> 为例，这个命名非常直接。它没有使用隐喻或者行业黑话，而是用一个动宾结构点明了服务属性。对于熟悉体育赛事讨论的用户而言，这种清晰感反而是一种效率：不用再花时间猜测平台侧重点，名称本身就是说明书。</p>
+
+        <p>我接触过不少类似的资讯入口，有的叫“体育数据”，有的叫“赛事指南”，但真正能让人一眼记住用途的，往往是那些敢于把关键词放在名字里的。命名克制，反而是对用户的一种尊重。</p>
+
+        <!-- 引用提示 -->
+        <div class="pull-quote">
+            识别一个网站用途最快的方法，不是看介绍，而是看它如何称呼自己。直白的名字，往往意味着明确的目标。
+        </div>
+
+        <p>当然，命名之外，首页的结构也在透露信息。是否有赛事列表、比分模块、讨论区入口？这些都在告诉你：这里侧重资讯聚合，还是实时数据，又或者是社区互动。但哪怕结构再丰富，如果名称本身模糊，用户依然需要二次确认。</p>
+
+        <p>所以如果你正在寻找一个与体育赛事信息相关的平台，不妨先留意它的名字是否足够清晰。比如直接叫“买球站”的，就不太可能存在用途误解——它指向的就是赛事信息与相关服务。</p>
+
+        <!-- 自然链接句子 -->
+        <div class="link-sentence">
+            如果你对这个方向感兴趣，可以看看 <a href="https://portal-maiqiu.com">买球站</a> 的首页布局，它的信息层级或许能给你一些启发。
+        </div>
+
+        <p>这几年我观察到一个趋势：越来越多的垂直站点开始放弃花哨的包装，转而使用更直白的命名和更简单的首页。这背后的逻辑是——用户的时间变贵了，他们不想猜。一个名字就能说明白的事情，不要用三段文案去绕。</p>
+    </div>
+
+    <!-- 网格卡片：特点 / 场景 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>场景 · 快速扫描</h3>
+            <p>打开页面，目光先落在标题与导航。如果前三个链接都指向赛事相关模块，那么平台的核心方向不言自明。</p>
+        </div>
+        <div class="card">
+            <h3>特点 · 命名即逻辑</h3>
+            <p>名称里包含“买球”这类关键词，通常意味着平台聚焦于体育赛事信息、数据或相关服务，而不是泛泛的新闻站。</p>
+        </div>
+        <div class="card">
+            <h3>场景 · 移动端适配</h3>
+            <p>在手机浏览器里测试：字号、间距、按钮是否易点？一个负责任的站点会优先照顾小屏用户的阅读体验。</p>
+        </div>
+        <div class="card">
+            <h3>特点 · 信息密度平衡</h3>
+            <p>好的首页不会塞满所有内容。它会在首屏展示最有辨识度的模块，其余用卡片或导航收纳，保持呼吸感。</p>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <h3 style="font-weight:600; font-size:1.05rem; color:#10464f; margin-bottom:0.8rem;">常见疑问 · 简答</h3>
+        <details>
+            <summary>为什么一个网站的名字这么重要？</summary>
+            <p>名字是用户心智中的第一个标签。清晰的名字能降低认知成本，让访问者迅速决定是否继续浏览。</p>
+        </details>
+        <details>
+            <summary>“买球站”这个名字会不会太直接？</summary>
+            <p>直接与否取决于目标用户。对于熟悉体育资讯场景的人来说，直接意味着高效，反而是一种优势。</p>
+        </details>
+        <details>
+            <summary>首页内容多就一定好吗？</summary>
+            <p>不一定。信息密度高容易造成视觉负担。好的首页懂得取舍，把最核心的用途放在最显眼的位置。</p>
+        </details>
+    </div>
+
+    <!-- 访问句 / 脚注 -->
+    <div class="visit-note">
+        <span>如果你正在寻找一个用途清晰的体育信息平台，不妨直接体验 <a href="https://portal-maiqiu.com" style="color:#126f7a;font-weight:500;text-decoration:none;border-bottom:1px solid #99c9d0;">买球站</a> 的首页设计。</span>
+    </div>
+    <div class="footer-note">
+        —— 一篇关于网站用途识别的随笔 · 蓝绿笔记
+    </div>
+
+</div>
+
+</body>
+</html>
